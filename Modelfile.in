@@ -1,0 +1,10 @@
+FROM @GGUF@
+
+# TODO: no TEMPLATE if the GGUF's own chat template renders right (check with scripts/render_check.py); stop token(s)
+# and num_ctx from the model's card and its chat template.
+PARAMETER num_ctx 32768
+
+# Two LICENSE layers: this notice of changes (Apache 2.0 section 4b), then the full licence text,
+# appended from LICENSE by scripts/build.sh (section 4a).
+LICENSE """Model: AlmawaveLabs/Velvet2-3B by Almawave, Apache License 2.0. Unofficial; not affiliated with or endorsed by Almawave.
+Changes: TODO (what the conversion did, e.g. weights converted from safetensors to GGUF and quantized with llama.cpp). No retraining."""
