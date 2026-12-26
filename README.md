@@ -16,6 +16,15 @@ Converting it as `tekken` would split punctuation differently from the original,
 the model. It needs a new pre-tokenizer type in llama.cpp itself (`convert_hf_to_gguf.py` and `llama-vocab.cpp`); the
 build can follow once a llama.cpp release recognises the hash.
 
+The rule is the model's own, not one a GGUF may correct (checked 2026-12-26): Velvet-14B (`AlmawaveLabs/Velvet-14B`, revision `8b28469`)
+has the same split rule and the same vocabulary, and transformers runs that rule, so a GGUF must reproduce it. The
+extra alternative comes before tekken's punctuation rule: runs of punctuation not after a space are cut at 3
+characters, and `.` and a following newline become two pieces. Some early merges can therefore never apply (`----`,
+rank 2328; `.\n`, rank 4029): the vocabulary was built with a split without that cut. llama.cpp pull request #11716
+("Supporting Velvet model", open since 2025-02-06, last updated 2025-05-16) adds the pre-tokenizer; llama.cpp master
+`358311e` has no Velvet entry and rejects the public Velvet-14B GGUFs' pre-tokenizer names (`velvet`, `velvet-14b`)
+as unknown.
+
 ## What will need care
 
 - **Two chat templates.** `chat_template.jinja`, the one transformers and the converter use, adds a default system
